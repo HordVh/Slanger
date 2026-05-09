@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: slangit-api
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt && mkdir -p data
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: HF_TOKEN
+        sync: false          # Set manually in Render dashboard
+      - key: HF_MODEL_ID
+        value: Qwen/Qwen2.5-3B-Instruct
+      - key: CACHE_DB_PATH
+        value: data/cache.db
+    healthCheckPath: /health
